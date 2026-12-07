@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oleg Mikhaylov — Full-stack TypeScript, AI-assisted engineering</title>
+  <meta name="description" content="Full-stack TypeScript engineer, 4 years of commercial experience. I ship production code together with AI agents and decide what is done by tests, review and prod. Yerevan, remote.">
+  <link rel="canonical" href="https://olegmikhaylov0001.github.io/en/">
+  <link rel="alternate" hreflang="ru" href="https://olegmikhaylov0001.github.io/">
+  <link rel="alternate" hreflang="en" href="https://olegmikhaylov0001.github.io/en/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://olegmikhaylov0001.github.io/en/">
+  <meta property="og:title" content="Oleg Mikhaylov — Full-stack TypeScript, AI-assisted engineering">
+  <meta property="og:description" content="4 years of commercial experience. I write production code with agents, and I decide what is done — by tests, review and prod. Case studies with numbers.">
+  <meta property="og:image" content="https://olegmikhaylov0001.github.io/og-en.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="intro">
+      <div class="topbar">
+        <p class="eyebrow">Full-stack TypeScript · 4 years of commercial experience</p>
+        <nav class="lang" aria-label="Page language">
+          <a href="../" hreflang="ru" lang="ru">RU</a>
+          <a href="./" aria-current="page">EN</a>
+        </nav>
+      </div>
+      <h1>Oleg Mikhaylov</h1>
+      <div class="row">
+        <p class="thesis">I write production code together with AI agents in Claude Code. I decide when it is done — by&nbsp;tests, review and prod, not by the agent’s word.</p>
+        <aside class="note screen-only">The margin holds the numbers and details behind the text.</aside>
+      </div>
+      <ul class="meta">
+        <li>Yerevan, UTC+4</li>
+        <li>Remote, B2B contractor</li>
+        <li>English: written daily, spoken B1+</li>
+      </ul>
+      <ul class="meta contacts">
+        <li><a href="https://t.me/OlegMikhaylovq">Telegram @OlegMikhaylovq</a></li>
+        <li><a href="mailto:olegmikhaylov.111@gmail.com">olegmikhaylov.111@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/oleg-mikhaylov-/">LinkedIn</a></li>
+        <li><a href="https://github.com/OlegMikhaylov0001">GitHub</a></li>
+      </ul>
+      <p class="seeking"><strong>Looking for</strong> a full-stack, frontend or AI developer role — a product or internal tools for a business — where agents are part of the process. Happy to do a test task.</p>
+    </header>
+
+    <section aria-labelledby="now">
+      <h2 id="now">Now</h2>
+      <h3 class="role">Full-stack engineer · B2B app for an events venue, UK <span class="when">Jul 2026 — present</span></h3>
+      <div class="row">
+        <p>The venue’s internal system: it turns CRM bookings into invoices, contracts and function sheets (PDF, DOCX, Google Docs). It also has a mini-CRM, a venue calendar, deposit schedules, an operator audit trail and a two-way HubSpot sync. Bookings and deals of up to 17 HubSpot users go through it, and any mistake shows up as money on documents sent to clients.</p>
+        <aside class="note">Team of two developers. I own the technical direction, architecture and releases. Super admin of the HubSpot portal.</aside>
+      </div>
+      <div class="row">
+        <p>In ~19 weeks: 294 merged PRs, 34 production releases, 463 tickets. Wrote 400+ of the 476 test files, including 51 Playwright E2E tests, and built CI on GitHub Actions from scratch.</p>
+        <aside class="note">git and GitHub, Aug–Nov 2026. There were 18 E2E tests when I joined.</aside>
+      </div>
+      <div class="row">
+        <p>Releases and operations are mine too: release PR → test runs → publish → tag → checks in prod. Monitoring: a sync health endpoint, a prod check for echo loops every 30 minutes with a Telegram alert, a read-only CRM mirror drift sweep.</p>
+        <aside class="note">Prod on Replit (autoscale), Postgres on Neon, dev database separate from prod.</aside>
+      </div>
+      <p class="stack">TypeScript · Node.js / Express · PostgreSQL + Drizzle · React + Vite · TanStack Query · Zod · Vitest · Playwright · GitHub Actions · Replit · Neon · HubSpot API · Anthropic SDK</p>
+    </section>
+
+    <section aria-labelledby="cases">
+      <h2 id="cases">Case studies</h2>
+
+      <article>
+        <h3>The harness: the agent writes, I accept</h3>
+        <p class="result">In short: agents write the code, but only what passed tests, a second-model review and a UI check reaches prod.</p>
+        <div class="row">
+          <p>The whole project went through my Claude Code pipeline: ticket → clarifying questions → a plan I approve → separate git worktree → code → review by another model (Codex, with Gemini as second judge) → Playwright UI check → PR. The agent’s context comes from a 417-line project CLAUDE.md: sources of truth, safety, release flow. Custom skills, 11 slash commands (/task, /release, /qa-prod, /loop-health…), SessionStart hooks for worktrees, MCP for Jira and the browser.</p>
+          <aside class="note">Review log: 276 verdicts on 77 tickets, 146 change requests.</aside>
+        </div>
+        <div class="row">
+          <p>Doom loop: the review of one ticket ran 19 rounds — every fix produced a new remark. I introduced a convergence protocol: from round three, a blocker may only target what the PR actually changed; from round four, a second judge arbitrates; after that, the session is reset, because its context was full of stale versions of the code.</p>
+          <aside class="note">A review catch before release: a Postgres race where two concurrent replace-alls left the union of both sets.</aside>
+        </div>
+        <div class="row">
+          <p>I don’t take the judge’s word either. It must back every claim with a path:line quote and state separately what it checked in the code and what it took on trust. That is how I caught the second judge confidently reviewing an empty directory: its shell was not pointed at the repo.</p>
+          <aside class="note">53% of PRs cite a cross-model review, 64% a UI run with PASS / FAIL / NOT RUN.</aside>
+        </div>
+        <div class="row">
+          <p>Tokens and guardrails: models are split by role, spend was measured with a script, and context is loaded per role rather than whole. Writes to the prod database happen only after my “yes” — a procedure, not a lock. Monitoring and the AI assistant’s SQL run in READ ONLY transactions; what is locked technically in tests is in the case below.</p>
+          <aside class="note">Opus — planning and review, Sonnet — UI measurements, Haiku — search, logs, tests.</aside>
+        </div>
+      </article>
+
+      <article>
+        <h3>The CRM sync that was talking to itself</h3>
+        <p class="result">In short: the CRM sync stopped freezing and wasting API quota, sales edits no longer get overwritten, and contract totals no longer drift.</p>
+        <div class="row">
+          <p>Measured that 74% of the poller’s weekly CRM touches were echoes of the app’s own writes. Reconciled ~19.7k rows, confirmed zero drift, and made line-item ingest one-way behind a kill-switch.</p>
+          <aside class="note">58.6k line-item reads → 0 and ~3,600 fewer Search API calls per sync window.</aside>
+        </div>
+        <div class="row">
+          <p>A bulk recalculation stamped ~9.4k deals with the same modified-second, and the poller froze for 40–50 minutes. Built a DB-persisted circuit breaker, a dense-second cut and a compare-and-set rescue ledger.</p>
+          <aside class="note">The cursor now clears such a second in one tick.</aside>
+        </div>
+        <div class="row">
+          <p>Queues live in Postgres, with no broker: CRM writes, booking roll-ups. Compare-and-set on the modified time, parking after 5 attempts, advisory locks and SELECT … FOR UPDATE wherever two processes write the same thing.</p>
+          <aside class="note">No Redis, no external broker.</aside>
+        </div>
+        <div class="row">
+          <p>Sales edits were silently overwritten: changing one field pushed the whole stale record to the CRM. Now the app tracks which fields changed and sends only those.</p>
+          <aside class="note screen-only">A similar class: forgotten dev servers ate two-thirds of the shared portal’s daily API quota. Made dev quiet by default.</aside>
+        </div>
+        <div class="row">
+          <p>Money: found 56 of 2,351 contracts with a wrong final balance and moved the calculation to a single source, verified on rendered PDF and DOCX right in CI. Proved from CRM property history that the app had destroyed 51 contracted figures, and blocked writes to those properties at the queue level.</p>
+          <aside class="note">20 wrong dates, 17 false zeros. Test PDFs are read back with pdftotext.</aside>
+        </div>
+        <div class="row">
+          <p>After a release, a leaked env var switched on a background reconciler that rewrote ~460 invoice snapshots in 2 hours. Traced the cause, made the job safe by default in code, pinned it with a CI test, and repaired the data with idempotent scripts.</p>
+          <aside class="note">Repair scripts run dry-run by default and take a snapshot for rollback.</aside>
+        </div>
+      </article>
+
+      <article>
+        <h3>Tests you can trust</h3>
+        <p class="result">In short: checks prove that they work, and tests physically cannot touch prod.</p>
+        <div class="row">
+          <p>Self-testing CI scanners: each one first runs on known-bad code and must go red — otherwise it could go blind and silently pass everything. They catch secrets in code, mutating routes without an audit entry, and unregistered writers to critical tables.</p>
+          <aside class="note">The secret scanner also runs in pre-commit. It never prints the value it found.</aside>
+        </div>
+        <div class="row">
+          <p>Tests cannot connect to the prod database: a gate sits on the connection pool, and a CI scanner makes sure nobody bypasses it. Local E2E runs on a database copy — cut the run from 40–50 to ~6 minutes.</p>
+          <aside class="note">Every operator action is audited, and CI rejects a mutating route without an audit entry.</aside>
+        </div>
+        <div class="row">
+          <p>UI regression by playbook: ~36 scenarios and a “which diff → which scenarios” matrix. Reports have four outcomes — PASS / FAIL / INCONCLUSIVE / NOT RUN. Whatever can’t be checked on dev is marked uncovered and closed by a canary after release.</p>
+          <aside class="note">Prod QA runs only on test records, with a confirmation before every write.</aside>
+        </div>
+      </article>
+
+      <article class="screen-only">
+        <h3>AiJobRadar — looks for jobs for me</h3>
+        <div class="row">
+          <p>Every day it collects remote vacancies, normalizes and dedupes them, scores them with an LLM and sends a digest to Telegram with 👍/👎 buttons for feedback. Scores are cached by hash and capped by a per-run budget, so nothing is paid for twice.</p>
+          <aside class="note">Python 3.12, PostgreSQL, SQLAlchemy, pytest, mypy --strict, scheduled GitHub Actions.</aside>
+        </div>
+        <p><a href="https://github.com/OlegMikhaylov0001/AiJobRadar">github.com/OlegMikhaylov0001/AiJobRadar</a></p>
+      </article>
+
+      <p class="print-only">Side projects — AiJobRadar (<a href="https://github.com/OlegMikhaylov0001/AiJobRadar">code</a>), UserBase (AI-chat dashboard with a live demo) and an agent pipeline on three providers — on the site. Full version: <a href="https://olegmikhaylov0001.github.io/en/">olegmikhaylov0001.github.io/en</a></p>
+
+      <article class="screen-only">
+        <h3>UserBase — a dashboard driven by chat</h3>
+        <div class="row">
+          <p>An admin dashboard for 208 users: search, filters, sorting, saved views, user details. The built-in AI assistant answers questions about the data and drives the UI through tool calls: ask “show only female moderators” and the filters change. Providers are switchable: Claude, Gemini, or a keyless demo through a Cloudflare Worker proxy.</p>
+          <aside class="note">Next.js 16, React 19, TypeScript, Tailwind v4, static export to GitHub Pages.</aside>
+        </div>
+        <p><a href="https://olegmikhaylov0001.github.io/users-dashboard/">Live demo</a> · <a href="https://github.com/OlegMikhaylov0001/users-dashboard">code</a></p>
+      </article>
+
+      <article class="screen-only">
+        <h3>One agent pipeline on three providers</h3>
+        <div class="row">
+          <p>A research assistant: a coordinator hands work to three sub-agents (search → analysis → synthesis), and a dashboard streams the reasoning live over SSE. The same pipeline runs on the Claude Agent SDK, on Gemini with native function calling, and on local Ollama — with its own ReAct loop, because small models can’t call tools natively.</p>
+          <aside class="note">Hard turn cap, Zod at the boundary, tool errors fed back to the model, closing the tab aborts the paid run.</aside>
+        </div>
+        <p><a href="https://github.com/OlegMikhaylov0001/agents-orchestrator">github.com/OlegMikhaylov0001/agents-orchestrator</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="before">
+      <h2 id="before">Before</h2>
+      <h3 class="role">Agentic development on Claude · Anthropic courses and own projects <span class="when">Feb — Jul 2026</span></h3>
+      <p class="screen-only">Built the first version of the pipeline that the whole current project later ran on.</p>
+      <h3 class="role">Frontend developer · GlassesUSA (Optimax Dev) <span class="when">Sep 2023 — Jan 2026</span></h3>
+      <div class="row">
+        <p>Large US e-commerce, micro-frontends. Extended the auth flow, built a product gallery with 360° view and virtual try-on, ran dailies and planning when the lead was out.</p>
+        <aside class="note">Login rate +12.3%, gallery engagement +36.2%, test coverage 87%, 200+ dead files removed.</aside>
+      </div>
+      <h3 class="role">Frontend developer · Evviva <span class="when">Sep 2022 — Aug 2023</span></h3>
+      <p class="screen-only">E-commerce startup with gamification: a prize wheel with stop physics, Storybook components, GraphQL.</p>
+      <h3 class="role">Career switch to software · HTML Academy <span class="when">2021 — 2022</span></h3>
+      <h3 class="role">Consumer-electronics retail · Positronika, Technopark <span class="when">2011 — 2021</span></h3>
+      <div class="row">
+        <p>10 years in sales: from sales consultant to store manager (2013–2016, team of up to 10). Introduced upsell incentives for sales staff, ran product and sales trainings, automated restocking with a 1C report.</p>
+        <aside class="note">TV sales +140% in the first year as manager. Extended warranty: from 1–2 to 20–30 sales a month.</aside>
+      </div>
+    </section>
+
+    <section class="screen-only" aria-labelledby="more">
+      <h2 id="more">More</h2>
+      <dl class="facts">
+        <dt>Training</dt>
+        <dd>Anthropic, 2026: Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent Skills. Google Project Management Certificate, 2026. HTML Academy, 2022.</dd>
+        <dt class="screen-only">Languages</dt>
+        <dd class="screen-only">Russian — native. English — written technical English every day, spoken B1+.</dd>
+      </dl>
+    </section>
+
+    <footer class="outro">
+      <p>Get in touch: <a href="https://t.me/OlegMikhaylovq">Telegram @OlegMikhaylovq</a> or <a href="mailto:olegmikhaylov.111@gmail.com">olegmikhaylov.111@gmail.com</a></p>
+      <p class="updated">Updated: December 2026 · <button type="button" class="print" onclick="window.print()">Save as PDF</button></p>
+    </footer>
+
+  </main>
+</body>
+</html>

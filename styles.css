@@ -111,11 +111,42 @@ button:focus-visible {
 
 /* ---------- intro ---------- */
 
-.eyebrow {
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
   margin-bottom: 0.75rem;
+}
+
+.eyebrow {
+  margin: 0;
   color: var(--color-slate);
   font: 500 0.8rem/1.4 var(--font-mono);
   letter-spacing: 0.02em;
+}
+
+.lang {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  white-space: nowrap;
+  font: 500 0.8rem/1.4 var(--font-mono);
+}
+
+.lang a {
+  padding: 0.15rem 0.4rem;
+  color: var(--color-slate);
+  text-decoration: none;
+}
+
+.lang a:hover {
+  color: var(--color-ink);
+}
+
+.lang a[aria-current="page"] {
+  color: var(--color-ink);
+  box-shadow: inset 0 -2px 0 var(--color-verified);
 }
 
 .thesis {
@@ -128,11 +159,19 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
-  margin: 1.5rem 0 3.5rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
   font-size: 0.95rem;
   color: var(--color-slate);
+}
+
+.contacts {
+  margin-top: 0.4rem;
+}
+
+.seeking {
+  margin: 1.25rem 0 3.5rem;
 }
 
 /* ---------- text + margin note ---------- */
@@ -170,6 +209,10 @@ section {
 
 article + article {
   margin-top: 2.75rem;
+}
+
+.result {
+  font-weight: 500;
 }
 
 .stack {
@@ -222,9 +265,13 @@ article + article {
   cursor: pointer;
 }
 
+.print-only {
+  display: none;
+}
+
 /* ---------- narrow screens: notes fold under their paragraph ---------- */
 
-@media (max-width: 52rem) {
+@media screen and (max-width: 52rem) {
   .page {
     padding-top: 3rem;
   }
@@ -249,15 +296,91 @@ article + article {
 
 /* ---------- print: the same page doubles as a PDF resume ---------- */
 
+@page {
+  size: A4;
+  margin: 8mm 12mm;
+}
+
 @media print {
   :root {
     --color-fog: #ffffff;
-    --gap: 1.25rem;
-    --note-col: 12rem;
+    --gap: 1rem;
+    --note-col: 11rem;
   }
 
   body {
+    font-size: 8.75pt;
+    line-height: 1.38;
+  }
+
+  .meta {
+    margin-top: 0.6rem;
+    font-size: 9pt;
+  }
+
+  .contacts {
+    margin-top: 0.2rem;
+  }
+
+  .seeking {
+    margin-top: 0.6rem;
+  }
+
+  .stack {
+    margin-bottom: 0;
+    font-size: 7.5pt;
+    line-height: 1.5;
+  }
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  h3 {
+    margin: 0.7rem 0 0.25rem;
+    font-size: 10.5pt;
+  }
+
+  h3.role {
     font-size: 10pt;
+  }
+
+  .thesis {
+    font-size: 12pt;
+  }
+
+  .note {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 7.5pt;
+    line-height: 1.35;
+  }
+
+  .facts {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .seeking {
+    margin-bottom: 1rem;
+  }
+
+  article + article {
+    margin-top: 0.6rem;
+  }
+
+  .lang,
+  .screen-only,
+  .outro {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
   }
 
   .page {
@@ -266,20 +389,25 @@ article + article {
   }
 
   h1 {
-    font-size: 24pt;
-  }
-
-  .meta {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 22pt;
   }
 
   section {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.4rem;
   }
 
-  article,
-  .row {
+  .row,
+  h3 {
     break-inside: avoid;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+
+  .outro p:first-child {
+    font-size: 10pt;
   }
 
   a {
