@@ -1,0 +1,292 @@
+/* Design tokens. The signature is the margin column: every claim on the page
+   carries its source next to it — the same "don't trust it on its word" rule
+   the page is about. Everything else stays quiet. */
+:root {
+  --color-fog: #eef1f4;      /* page background, cool rather than cream */
+  --color-ink: #17202c;      /* body text */
+  --color-slate: #5b6676;    /* secondary text, notes */
+  --color-rule: #cbd2da;     /* hairlines */
+  --color-verified: #1d7550; /* evidence marker in the margin */
+  --color-cobalt: #2e45c7;   /* links and focus */
+
+  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-col: 40rem;
+  --note-col: 15rem;
+  --gap: 2.5rem;
+  --content-max: calc(var(--text-col) + var(--note-col) + var(--gap));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fog);
+  color: var(--color-ink);
+  font: 400 1.0625rem/1.6 var(--font-body);
+}
+
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+}
+
+/* ---------- type ---------- */
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: var(--text-col);
+}
+
+h3.role {
+  font-size: 1.05rem;
+}
+
+.when {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-slate);
+  font: 400 0.8rem/1.4 var(--font-mono);
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: var(--text-col);
+}
+
+a {
+  overflow-wrap: anywhere;
+  color: var(--color-cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- intro ---------- */
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--color-slate);
+  font: 500 0.8rem/1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.thesis {
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1.5rem 0 3.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--color-slate);
+}
+
+/* ---------- text + margin note ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, var(--text-col)) var(--note-col);
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.note {
+  position: relative;
+  margin: 0.25rem 0 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-rule);
+  color: var(--color-slate);
+  font: 400 0.78rem/1.5 var(--font-mono);
+}
+
+/* The evidence marker: a small square tick on the rule. */
+.note::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--color-verified);
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+article + article {
+  margin-top: 2.75rem;
+}
+
+.stack {
+  color: var(--color-slate);
+  font: 400 0.82rem/1.7 var(--font-mono);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, var(--text-col));
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-slate);
+  font: 500 0.8rem/1.6 var(--font-mono);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* ---------- outro ---------- */
+
+.outro {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.outro p:first-child {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.updated {
+  color: var(--color-slate);
+  font: 400 0.8rem/1.6 var(--font-mono);
+}
+
+.print {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cobalt);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- narrow screens: notes fold under their paragraph ---------- */
+
+@media (max-width: 52rem) {
+  .page {
+    padding-top: 3rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note {
+    margin: -0.25rem 0 1.25rem;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .facts dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ---------- print: the same page doubles as a PDF resume ---------- */
+
+@media print {
+  :root {
+    --color-fog: #ffffff;
+    --gap: 1.25rem;
+    --note-col: 12rem;
+  }
+
+  body {
+    font-size: 10pt;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 24pt;
+  }
+
+  .meta {
+    margin-bottom: 1.5rem;
+  }
+
+  section {
+    margin-bottom: 1.5rem;
+  }
+
+  article,
+  .row {
+    break-inside: avoid;
+  }
+
+  a {
+    color: var(--color-ink);
+  }
+
+  .print {
+    display: none;
+  }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Олег Михайлов — Full-stack TypeScript, AI-assisted engineering</title>
+  <meta name="description" content="Full-stack TypeScript-инженер. Пишу продакшен-код вместе с AI-агентами и проверяю результат тестами, ревью и продом. Ереван, удалённо.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="intro">
+      <p class="eyebrow">Full-stack TypeScript · AI-assisted engineering</p>
+      <h1>Олег Михайлов</h1>
+      <div class="row">
+        <p class="thesis">Пишу продакшен-код вместе с агентами. Решение «готово» принимаю сам — по&nbsp;тестам, ревью и проду, а не по словам агента.</p>
+        <aside class="note">На полях — цифры и детали к тексту слева.</aside>
+      </div>
+      <ul class="meta">
+        <li>Ереван, UTC+4</li>
+        <li>Удалённо, B2B-контракт</li>
+        <li><a href="https://t.me/OlegMikhaylovq">Telegram @OlegMikhaylovq</a></li>
+        <li><a href="https://github.com/OlegMikhaylov0001">GitHub</a></li>
+      </ul>
+    </header>
+
+    <section aria-labelledby="now">
+      <h2 id="now">Сейчас</h2>
+      <h3 class="role">Full-stack-инженер · B2B-приложение для площадки мероприятий, Великобритания <span class="when">июль 2026 — сейчас</span></h3>
+      <div class="row">
+        <p>Внутренняя система площадки: из броней в CRM собирает счета, договоры и листы мероприятия (PDF, DOCX, Google Docs). Внутри — мини-CRM, календарь залов, графики депозитов, журнал действий операторов и двусторонняя синхронизация с HubSpot. Каждый день в ней работают до 17 сотрудников, и ошибка сразу видна на деньгах в документах клиентам.</p>
+        <aside class="note">Команда из двух разработчиков. Техническое направление, архитектура и релизы — на мне.</aside>
+      </div>
+      <div class="row">
+        <p>За ~19 недель: 294 смёрженных PR, 34 релиза в прод, 463 тикета. Написал 400+ из 476 тестовых файлов, включая 51 E2E на Playwright, и CI на GitHub Actions с нуля.</p>
+        <aside class="note">git и GitHub, август–ноябрь 2026. До меня E2E-тестов было 18.</aside>
+      </div>
+      <p class="stack">TypeScript · Node.js / Express · PostgreSQL + Drizzle · React + Vite · TanStack Query · Zod · Vitest · Playwright · GitHub Actions · HubSpot API · Anthropic SDK</p>
+    </section>
+
+    <section aria-labelledby="cases">
+      <h2 id="cases">Кейсы</h2>
+
+      <article>
+        <h3>Харнес: агент пишет, я принимаю</h3>
+        <div class="row">
+          <p>Весь проект прошёл через мой конвейер на Claude Code: тикет → уточняющие вопросы → план, который утверждаю я → отдельный git worktree → код → ревью другой моделью (Codex, Gemini вторым судьёй) → UI-проверка в Playwright → PR. Свои skills, slash-команды, MCP для Jira и браузера.</p>
+          <aside class="note">Журнал ревью: 276 вердиктов по 77 тикетам, 146 запросов на изменения.</aside>
+        </div>
+        <div class="row">
+          <p>Doom-луп: ревью одного тикета ушло в 19 раундов — каждая правка рождала новое замечание. Ввёл протокол сходимости: с третьего раунда блокер ставится только на то, что PR реально менял; с четвёртого — арбитраж вторым судьёй; дальше сброс сессии, в контексте которой копились устаревшие версии кода.</p>
+          <aside class="note">Пример находки ревью до релиза: гонка в Postgres — два параллельных replace-all оставляли объединение обоих наборов.</aside>
+        </div>
+        <div class="row">
+          <p>Судье тоже не верю на слово. Он обязан подтверждать каждое утверждение цитатой path:line и отдельно писать, что проверил в коде, а что принял на слово. Так нашёлся случай, когда второй судья уверенно ревьюил пустой каталог: его shell смотрел не в репозиторий.</p>
+          <aside class="note">53% PR ссылаются на кросс-модельное ревью, 64% — на UI-прогон со статусом PASS / FAIL / NOT RUN.</aside>
+        </div>
+        <div class="row">
+          <p>Токены и гардрейлы: модели разведены по ролям, расход замерялся скриптом, контекст читается по ролям, а не целиком. У агентов прод только на чтение; запись — отдельным шагом после подтверждения человека.</p>
+          <aside class="note">Opus — план и ревью, Sonnet — UI-замеры, Haiku — поиск, логи, тесты.</aside>
+        </div>
+      </article>
+
+      <article>
+        <h3>Синхронизация с CRM, которая разговаривала сама с собой</h3>
+        <div class="row">
+          <p>Замерил, что 74% работы входящего опроса — эхо собственных записей приложения. Сверил ~19,7 тыс. строк, убедился, что расхождений нет, и сделал приём позиций односторонним за kill-switch.</p>
+          <aside class="note">58,6 тыс. чтений позиций → 0 и ~3 600 вызовов Search API меньше за окно синхронизации.</aside>
+        </div>
+        <div class="row">
+          <p>Массовый пересчёт проставил ~9,4 тыс. сделкам одну и ту же секунду изменения, и поллер завис на 40–50 минут. Сделал circuit breaker с состоянием в БД, разрез «плотной секунды» и журнал восстановления на compare-and-set.</p>
+          <aside class="note">Теперь курсор проходит такую секунду за один тик.</aside>
+        </div>
+        <div class="row">
+          <p>Деньги: нашёл 56 из 2 351 договора с неверным итоговым балансом и свёл расчёт к одному источнику, который проверяется на отрендеренных PDF и DOCX прямо в CI.</p>
+          <aside class="note">20 неверных дат, 17 ложных нулей. PDF в тестах читаются обратно через pdftotext.</aside>
+        </div>
+        <div class="row">
+          <p>После релиза: утёкшая env-переменная включила фоновый реконсилятор, и за 2 часа он переписал ~460 снапшотов счетов. Нашёл причину, сделал джоб безопасным по умолчанию в коде, закрепил тестом в CI, данные починил идемпотентными скриптами.</p>
+          <aside class="note">Скрипты починки — с dry-run по умолчанию и снапшотом для отката.</aside>
+        </div>
+      </article>
+
+      <article>
+        <h3>AiJobRadar — ищет работу за меня</h3>
+        <div class="row">
+          <p>Каждый день сам собирает удалённые вакансии, нормализует и убирает дубли, оценивает через LLM и присылает подборку в Telegram с кнопками 👍/👎 для обратной связи. Оценка кешируется по хешу и ограничена бюджетом на прогон, чтобы не платить дважды.</p>
+          <aside class="note">Python 3.12, PostgreSQL, SQLAlchemy, pytest, mypy --strict, GitHub Actions по расписанию.</aside>
+        </div>
+        <p><a href="https://github.com/OlegMikhaylov0001/AiJobRadar">github.com/OlegMikhaylov0001/AiJobRadar</a></p>
+      </article>
+
+      <article>
+        <h3>UserBase — дашборд, которым управляет чат</h3>
+        <div class="row">
+          <p>Админка на 208 пользователей: поиск, фильтры, сортировка, сохранённые виды, карточка пользователя. Встроенный AI-ассистент отвечает на вопросы по данным и сам двигает интерфейс через tool calls: попросишь «покажи только модераторов-женщин» — переключатся фильтры. Провайдеры переключаются: Claude, Gemini или демо без ключа через прокси на Cloudflare Worker.</p>
+          <aside class="note">Next.js 16, React 19, TypeScript, Tailwind v4, статический экспорт на GitHub Pages.</aside>
+        </div>
+        <p><a href="https://olegmikhaylov0001.github.io/users-dashboard/">Живое демо</a> · <a href="https://github.com/OlegMikhaylov0001/users-dashboard">код</a></p>
+      </article>
+
+      <article>
+        <h3>Один агентный конвейер на трёх провайдерах</h3>
+        <div class="row">
+          <p>Исследовательский ассистент: координатор раздаёт задачи трём суб-агентам (поиск → анализ → синтез), а дашборд по SSE показывает ход рассуждений вживую. Один и тот же конвейер собран на Claude Agent SDK, на Gemini с нативным function calling и на локальной Ollama — для неё свой ReAct-цикл, потому что маленькие модели не умеют вызывать инструменты.</p>
+          <aside class="note">Жёсткий лимит ходов, Zod на границе, ошибки инструментов возвращаются модели, закрытая вкладка обрывает платный прогон.</aside>
+        </div>
+        <p><a href="https://github.com/OlegMikhaylov0001/agents-orchestrator">github.com/OlegMikhaylov0001/agents-orchestrator</a></p>
+      </article>
+    </section>
+
+    <section aria-labelledby="before">
+      <h2 id="before">Раньше</h2>
+      <h3 class="role">Frontend-разработчик · GlassesUSA (Optimax Dev) <span class="when">2023 — 2026</span></h3>
+      <div class="row">
+        <p>Крупный e-commerce для рынка США, micro-frontends. Расширил флоу авторизации, сделал галерею товара с 360° и виртуальной примеркой, вёл daily и планирование в отсутствие тимлида.</p>
+        <aside class="note">Login Rate +12,3%, вовлечённость в галерею +36,2%, покрытие тестами 87%, удалено 200+ мёртвых файлов.</aside>
+      </div>
+      <h3 class="role">Frontend-разработчик · Evviva <span class="when">2022 — 2023</span></h3>
+      <p>E-commerce-стартап с геймификацией: «рулетка» с физикой остановки, компоненты в Storybook, GraphQL.</p>
+      <h3 class="role">Руководитель магазина · розничная электроника <span class="when">2013 — 2016</span></h3>
+      <div class="row">
+        <p>До разработки — 10+ лет в рознице. Предложил владельцу план изменений и получил магазин: нанял и обучил команду из 10 человек, перевёл отчётность из бумаги в таблицы, проводил тренинги по продажам.</p>
+        <aside class="note">Продажи телевизоров +78% за год после переоформления демо-зоны.</aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Ещё</h2>
+      <dl class="facts">
+        <dt>Обучение</dt>
+        <dd>Anthropic, 2026: Claude Code in Action, Introduction to MCP, Building with the Claude API, Agent Skills. Google Project Management Certificate. HTML Academy.</dd>
+        <dt>Языки</dt>
+        <dd>Русский — родной. Английский — письменный технический каждый день, устный B1+.</dd>
+      </dl>
+    </section>
+
+    <footer class="outro">
+      <p>Написать: <a href="https://t.me/OlegMikhaylovq">Telegram @OlegMikhaylovq</a></p>
+      <p class="updated">Обновлено: декабрь 2026 · <button type="button" class="print" onclick="window.print()">Сохранить как PDF</button></p>
+    </footer>
+
+  </main>
+</body>
+</html>
